@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#174c3b">
+  <meta name="description" content="Phones on flexible credit, mobile data bundles and AFA registration support from Giver Lasting Enterprise.">
+  <title>Giver Lasting Enterprise | Stay connected. Keep growing.</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="giver.css">
+  <script src="giver.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="#home" aria-label="Giver Lasting Enterprise home">
+      <span class="brand-mark" aria-hidden="true"><span></span><span></span><span></span></span>
+      <span class="brand-name">giver lasting <strong>enterprise</strong></span>
+    </a>
+    <button class="menu-toggle" type="button" aria-label="Open navigation" aria-expanded="false" aria-controls="site-nav">
+      <span></span><span></span>
+    </button>
+    <nav class="site-nav" id="site-nav" aria-label="Main navigation">
+      <a href="#phones">Phones</a>
+      <a href="#bundles">Data bundles</a>
+      <a href="#afa">AFA registration</a>
+      <a class="nav-cta" href="https://wa.me/233599143815" target="_blank" rel="noopener noreferrer">Chat on WhatsApp <span aria-hidden="true">↗</span></a>
+    </nav>
+  </header>
+  <div class="holiday-banner" role="region" aria-label="Christmas greetings and music">
+    <p class="holiday-message"><span aria-hidden="true">❄</span> Season’s greetings from Giver Lasting Enterprise <span aria-hidden="true">✦</span></p>
+    <div class="holiday-audio">
+      <label class="visually-hidden" for="music-song">Choose a Christmas song</label>
+      <select class="music-song" id="music-song" aria-describedby="music-status">
+        <option value="jingleBells">Jingle Bells</option>
+        <option value="silentNight">Silent Night</option>
+        <option value="deckTheHalls">Deck the Halls</option>
+        <option value="joyToTheWorld">Joy to the World</option>
+        <option value="christmasTree">O Christmas Tree</option>
+      </select>
+      <button class="music-toggle" id="music-toggle" type="button" aria-pressed="false" aria-describedby="music-status">
+        <span aria-hidden="true">♫</span><span id="music-label">Play song</span>
+      </button>
+      <span class="visually-hidden" id="music-status" aria-live="polite">Jingle Bells is selected. Press play to listen.</span>
+    </div>
+  </div>
+
+  <main>
+    <section class="hero section-shell" id="home">
+      <div class="hero-copy">
+        <div class="eyebrow"><span class="eyebrow-dot"></span> Your everyday connection, made easier</div>
+        <h1>Stay connected.<br><span>Keep growing.</span></h1>
+        <p class="hero-description">A good phone, the data to use it, and support for your next step. Find it all in one place with Giver Lasting Enterprise.</p>
+        <div class="hero-actions">
+          <a class="button button-dark" href="#services">Explore our services <span aria-hidden="true">↗</span></a>
+          <a class="text-link" href="#how-it-works">How it works <span aria-hidden="true">↓</span></a>
+        </div>
+        <div class="hero-note"><span class="note-icon" aria-hidden="true">✳</span><span>Simple enquiries. Helpful, human support.</span></div>
+      </div>
+      <div class="hero-art" aria-label="Illustration of a smartphone and mobile data">
+        <div class="art-orbit orbit-one"></div>
+        <div class="art-orbit orbit-two"></div>
+        <div class="art-sun"></div>
+        <div class="christmas-tree tree-left" aria-hidden="true">
+          <span class="tree-tier"></span><span class="tree-tier"></span><span class="tree-tier"></span>
+          <span class="tree-trunk"></span><span class="tree-lights"></span><span class="tree-star">✦</span>
+        </div>
+        <div class="christmas-tree tree-right" aria-hidden="true">
+          <span class="tree-tier"></span><span class="tree-tier"></span><span class="tree-tier"></span>
+          <span class="tree-trunk"></span><span class="tree-lights"></span><span class="tree-star">✦</span>
+        </div>
+        <div class="christmas-flower poinsettia-one" aria-hidden="true">
+          <span class="flower-petal"></span><span class="flower-petal"></span><span class="flower-petal"></span>
+          <span class="flower-petal"></span><span class="flower-petal"></span><span class="flower-petal"></span>
+          <span class="flower-center"></span>
+        </div>
+        <div class="christmas-flower poinsettia-two" aria-hidden="true">
+          <span class="flower-petal"></span><span class="flower-petal"></span><span class="flower-petal"></span>
+          <span class="flower-petal"></span><span class="flower-petal"></span><span class="flower-petal"></span>
+          <span class="flower-center"></span>
+        </div>
+        <span class="holiday-flake flake-one" aria-hidden="true">❄</span>
+        <span class="holiday-flake flake-two" aria-hidden="true">✦</span>
+        <span class="holiday-ornament ornament-one" aria-hidden="true"></span>
+        <span class="holiday-ornament ornament-two" aria-hidden="true"></span>
+        <div class="art-leaf leaf-one"></div>
+        <div class="art-leaf leaf-two"></div>
+        <div class="hero-phone">
+          <div class="phone-camera"></div>
+          <div class="phone-screen">
+            <span class="screen-time">09:41</span>
+            <div class="screen-sun"></div>
+            <div class="screen-wave"></div>
+            <div class="screen-card"><span>YOUR NEXT STEP</span><b>starts here.</b><i>● ● ●</i></div>
+          </div>
+        </div>
+        <div class="float-card data-float"><span class="float-icon">↗</span><span><b>More to explore</b><small>Data, phones &amp; more</small></span></div>
+        <div class="float-card credit-float"><span class="credit-check">✓</span><span><b>Flexible options</b><small>Ask us about phone credit</small></span></div>
+        <span class="art-spark spark-one">✳</span><span class="art-spark spark-two">✦</span>
+      </div>
+      <div class="hero-bottom"><span>01 — 03</span><span class="hero-bottom-line"></span><span>Good things start with a connection</span></div>
+    </section>
+
+    <section class="services section-shell" id="services">
+      <div class="section-heading">
+        <div><div class="eyebrow"><span class="eyebrow-dot"></span> What we can help with</div><h2>Small steps.<br><span>Big possibilities.</span></h2></div>
+        <p>Whether you’re looking to get connected or take care of a registration, we’re here to help you find your way.</p>
+      </div>
+      <div class="service-grid">
+        <a class="service-card service-phone" href="#phones">
+          <div class="service-icon phone-icon" aria-hidden="true"><span></span></div>
+          <span class="card-number">01 / DEVICE</span>
+          <h3>A phone of your own</h3>
+          <p>Explore selected smartphones and ask us about available credit options.</p>
+          <span class="card-link">Explore phones <span aria-hidden="true">↗</span></span>
+          <span class="card-decoration phone-decoration" aria-hidden="true"></span>
+        </a>
+        <a class="service-card service-data" href="#bundles">
+          <div class="service-icon data-icon" aria-hidden="true"><span>↗</span></div>
+          <span class="card-number">02 / CONNECTIVITY</span>
+          <h3>Data for your day</h3>
+          <p>Choose a network and bundle size that suits the way you stay online.</p>
+          <span class="card-link">Find a bundle <span aria-hidden="true">↗</span></span>
+          <span class="card-decoration data-decoration" aria-hidden="true">1GB<br>5GB<br>10GB</span>
+        </a>
+        <a class="service-card service-afa" href="#afa">
+          <div class="service-icon afa-icon" aria-hidden="true">✳</div>
+          <span class="card-number">03 / REGISTRATION</span>
+          <h3>AFA registration support</h3>
+          <p>Tell us what you need and get guidance on the next steps for your enquiry.</p>
+          <span class="card-link">Get started <span aria-hidden="true">↗</span></span>
+          <span class="card-decoration afa-decoration" aria-hidden="true">✳</span>
+        </a>
+      </div>
+    </section>
+
+    <section class="phones-section section-shell" id="phones">
+      <div class="section-heading phones-heading">
+        <div><div class="eyebrow"><span class="eyebrow-dot"></span> Find your next phone</div><h2>Big brands.<br><span>Better connections.</span></h2></div>
+        <p>Explore real product photos from popular phone brands. Ask us what models are currently available on credit.</p>
+      </div>
+      <div class="phone-toolbar">
+        <div class="filter-tabs" role="group" aria-label="Filter phones by brand">
+          <button class="filter-tab is-active" type="button" data-filter="all" aria-pressed="true">All phones <span>4</span></button>
+          <button class="filter-tab" type="button" data-filter="samsung" aria-pressed="false">Samsung</button>
+          <button class="filter-tab" type="button" data-filter="tecno" aria-pressed="false">Tecno</button>
+          <button class="filter-tab" type="button" data-filter="oppo" aria-pressed="false">OPPO</button>
+          <button class="filter-tab" type="button" data-filter="redmi" aria-pressed="false">Redmi</button>
+        </div>
+        <span class="toolbar-note"><span class="availability-dot"></span> Ask about flexible credit</span>
+      </div>
+      <div class="product-grid" id="product-grid">
+        <article class="product-card" data-brand="samsung">
+          <div class="product-art product-samsung"><span class="product-tag">SAMSUNG</span><img class="product-photo" src="https://images.samsung.com/is/image/samsung/assets/africa_en/gnb/2609/Phones_Tablets_L1_Product_2-5.png?$176_176_PNG$" alt="Samsung Galaxy phone product photo" loading="lazy" decoding="async"><span class="product-art-label">Galaxy<br><b>phones</b></span></div>
+          <div class="product-info"><div class="product-brand">SAMSUNG</div><h3>Samsung Galaxy</h3><p>Ask us about available Galaxy models.</p><button type="button" class="product-button" data-product="Samsung Galaxy phone">Ask about this phone <span aria-hidden="true">↗</span></button></div>
+        </article>
+        <article class="product-card" data-brand="tecno">
+          <div class="product-art product-tecno"><span class="product-tag">TECNO</span><img class="product-photo" src="https://d13pvy8xd75yde.cloudfront.net/global/phones/spark-40-pro/assets/images-kv-6-phone-pc-1.jpg.webp" alt="TECNO Spark 40 Pro product photo" loading="lazy" decoding="async"><span class="product-art-label">Spark<br><b>series</b></span></div>
+          <div class="product-info"><div class="product-brand">TECNO</div><h3>Tecno Spark</h3><p>Ask us about available Tecno models.</p><button type="button" class="product-button" data-product="Tecno Spark phone">Ask about this phone <span aria-hidden="true">↗</span></button></div>
+        </article>
+        <article class="product-card" data-brand="oppo">
+          <div class="product-art product-oppo"><span class="product-tag">OPPO</span><img class="product-photo" src="https://www.oppo.com/content/dam/oppo/common/mkt/v2-2/a5-series-en/v2/listpage/427-600-green.png" alt="OPPO A5 smartphone product photo" loading="lazy" decoding="async"><span class="product-art-label">OPPO<br><b>A series</b></span></div>
+          <div class="product-info"><div class="product-brand">OPPO</div><h3>OPPO A series</h3><p>Ask us about available OPPO models.</p><button type="button" class="product-button" data-product="OPPO phone">Ask about this phone <span aria-hidden="true">↗</span></button></div>
+        </article>
+        <article class="product-card" data-brand="redmi">
+          <div class="product-art product-redmi"><span class="product-tag">REDMI</span><img class="product-photo" src="https://i02.appmifile.com/mi-com-product/fly-birds/redmi-a5/pc/f273a3e983c4cd975b0c2c5c8b59da89.jpg" alt="Redmi A5 smartphone product photo" loading="lazy" decoding="async"><span class="product-art-label">Redmi<br><b>phones</b></span></div>
+          <div class="product-info"><div class="product-brand">REDMI</div><h3>Redmi phones</h3><p>Ask us about available Redmi models.</p><button type="button" class="product-button" data-product="Redmi phone">Ask about this phone <span aria-hidden="true">↗</span></button></div>
+        </article>
+      </div>
+      <p class="products-disclaimer">Photos are representative product images and may show a different model from current stock. Ask us to confirm the exact model, availability and any credit terms.</p>
+      <form class="enquiry-panel" id="phone-form">
+        <div class="enquiry-copy"><span class="form-kicker">PHONE CREDIT ENQUIRY</span><h3>Found a phone<br>you like?</h3><p>Share a few details and prepare an enquiry. We’ll show you the information to follow up with the business.</p><span class="enquiry-decoration" aria-hidden="true">↗</span></div>
+        <div class="form-fields">
+          <label>Phone you’re interested in<select id="phone-choice" name="phone" required><option value="">Choose a phone</option><option>Samsung Galaxy phone</option><option>Tecno Spark phone</option><option>OPPO phone</option><option>Redmi phone</option></select></label>
+          <div class="field-row"><label>Your name<input name="name" autocomplete="name" placeholder="e.g. Ama Mensah" required></label><label>Contact number<input name="contact" type="tel" autocomplete="tel" placeholder="e.g. 024 000 0000" required></label></div>
+          <button class="button button-dark form-submit" type="submit">Prepare my enquiry <span aria-hidden="true">↗</span></button>
+          <p class="form-status" aria-live="polite" id="phone-status"></p>
+        </div>
+      </form>
+    </section>
+
+    <section class="data-section" id="bundles">
+      <div class="data-inner section-shell">
+        <div class="data-copy"><div class="eyebrow eyebrow-light"><span class="eyebrow-dot"></span> A little more room to roam</div><h2>Data that<br><span>goes with you.</span></h2><p>Pick your mobile network and the bundle size you’re after. We’ll help you with the next step.</p>
+          <div class="network-pills" aria-label="Available network options"><span>MTN</span><span>Telecel</span><span>AT</span></div>
+          <div class="data-note"><span>✳</span> Bundle availability and pricing can change. Confirm current details before purchase.</div>
+        </div>
+        <form class="bundle-card" id="bundle-form">
+          <div class="bundle-card-top"><span class="bundle-symbol">↗</span><span class="form-kicker">DATA BUNDLE ENQUIRY</span></div>
+          <h3>Let’s get you online.</h3>
+          <label>Choose your network<select name="network" required><option value="">Select a network</option><option>MTN</option><option>Telecel</option><option>AT</option></select></label>
+          <label>Choose a bundle size<select name="bundle" required><option value="">Select a bundle size</option><option>1 GB</option><option>2 GB</option><option>5 GB</option><option>10 GB</option><option>Other / not sure</option></select></label>
+          <label>Number to load<input name="number" type="tel" autocomplete="tel" placeholder="e.g. 024 000 0000" required></label>
+          <button class="button button-green form-submit" type="submit">Prepare bundle enquiry <span aria-hidden="true">↗</span></button>
+          <p class="form-status" aria-live="polite" id="bundle-status"></p>
+        </form>
+        <span class="data-decoration data-ring-one" aria-hidden="true"></span><span class="data-decoration data-ring-two" aria-hidden="true"></span>
+      </div>
+    </section>
+
+    <section class="afa-section section-shell" id="afa">
+      <div class="afa-illustration" aria-hidden="true"><div class="afa-sun"></div><div class="afa-field field-back"></div><div class="afa-field field-front"></div><div class="afa-stem stem-one"><i></i></div><div class="afa-stem stem-two"><i></i></div><div class="afa-stem stem-three"><i></i></div><span class="afa-stamp">GROW<br>FORWARD</span></div>
+      <div class="afa-copy"><div class="eyebrow"><span class="eyebrow-dot"></span> Support for your next step</div><h2>AFA registration,<br><span>with guidance.</span></h2><p>Need help with an AFA registration enquiry? Tell us a little about what you need, and our team can guide you on next steps and any requirements to confirm.</p><ul class="afa-list"><li><span>01</span> Share your contact details</li><li><span>02</span> Tell us your district and enquiry</li><li><span>03</span> Confirm eligibility and requirements directly</li></ul><p class="afa-disclaimer">Registration support is subject to current official requirements. An enquiry does not guarantee registration or eligibility.</p></div>
+    </section>
+    <section class="afa-form-section section-shell">
+      <form class="afa-form" id="afa-form">
+        <div class="afa-form-heading"><span class="form-kicker">AFA REGISTRATION ENQUIRY</span><h3>Start a conversation.</h3><p>No ID numbers or sensitive documents needed for this initial enquiry.</p></div>
+        <div class="afa-fields">
+          <label>Your name<input name="name" autocomplete="name" placeholder="Your full name" required></label>
+          <label>Contact number<input name="contact" type="tel" autocomplete="tel" placeholder="e.g. 024 000 0000" required></label>
+          <label>District or area<input name="district" autocomplete="address-level2" placeholder="Where are you based?" required></label>
+          <label>What would you like help with?<select name="help" required><option value="">Choose an option</option><option>New AFA registration</option><option>Checking registration requirements</option><option>Help with an existing registration</option><option>I'm not sure yet</option></select></label>
+          <button class="button button-dark form-submit" type="submit">Prepare my enquiry <span aria-hidden="true">↗</span></button>
+          <p class="form-status" aria-live="polite" id="afa-status"></p>
+        </div>
+      </form>
+    </section>
+
+    <section class="how-section section-shell" id="how-it-works">
+      <div class="how-heading"><div class="eyebrow"><span class="eyebrow-dot"></span> Clear, simple, straightforward</div><h2>Here’s how it <span>works.</span></h2></div>
+      <div class="steps-grid">
+        <article class="step"><span class="step-number">01</span><div class="step-icon" aria-hidden="true">⌕</div><h3>Choose what you need</h3><p>Browse a phone, pick a data bundle, or start an AFA enquiry.</p></article>
+        <article class="step"><span class="step-number">02</span><div class="step-icon" aria-hidden="true">↗</div><h3>Prepare your details</h3><p>Use the short form to put the relevant information together.</p></article>
+        <article class="step"><span class="step-number">03</span><div class="step-icon" aria-hidden="true">✳</div><h3>Follow up with us</h3><p>Contact the business directly to confirm availability, terms and next steps.</p></article>
+      </div>
+      <div class="contact-banner" id="contact-links"><div><span class="contact-spark">✳</span><span class="form-kicker">HERE WHEN YOU NEED US</span><h3>Let’s find the right way forward.</h3></div><div class="contact-actions"><a href="https://wa.me/233599143815" class="button button-light" target="_blank" rel="noopener noreferrer">WhatsApp us <span aria-hidden="true">↗</span></a><a href="mailto:giveampong66@gmail.com" class="button button-contact-email">Email us <span aria-hidden="true">↗</span></a></div><span class="banner-decoration" aria-hidden="true">↗</span></div>
+    </section>
+  </main>
+  <footer class="site-footer"><a class="brand footer-brand" href="#home"><span class="brand-mark" aria-hidden="true"><span></span><span></span><span></span></span><span class="brand-name">giver lasting <strong>enterprise</strong></span></a><p>Helping you stay connected and move forward.</p><div class="footer-contacts"><a href="https://wa.me/233599143815" target="_blank" rel="noopener noreferrer"><span>WhatsApp</span>059 914 3815 ↗</a><a href="mailto:giveampong66@gmail.com"><span>Email</span>giveampong66@gmail.com</a></div><a class="back-top" href="#home">Back to top ↑</a><div class="footer-bottom"><span>© <span id="current-year"></span> Giver Lasting Enterprise</span><span>Product information, stock, prices and eligibility must be confirmed with the business.</span></div></footer>
+</body>
+</html>
