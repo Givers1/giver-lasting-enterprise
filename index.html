@@ -33,16 +33,15 @@
     <div class="holiday-audio">
       <label class="visually-hidden" for="music-song">Choose a Christmas song</label>
       <select class="music-song" id="music-song" aria-describedby="music-status">
-        <option value="jingleBells">Jingle Bells</option>
-        <option value="silentNight">Silent Night</option>
-        <option value="deckTheHalls">Deck the Halls</option>
-        <option value="joyToTheWorld">Joy to the World</option>
-        <option value="christmasTree">O Christmas Tree</option>
+        <option value="silentNight">Silent Night - Joseph Mohr &amp; Franz Xaver Gruber</option>
       </select>
       <button class="music-toggle" id="music-toggle" type="button" aria-pressed="false" aria-describedby="music-status">
         <span aria-hidden="true">♫</span><span id="music-label">Play song</span>
       </button>
-      <span class="visually-hidden" id="music-status" aria-live="polite">Jingle Bells is selected. Press play to listen.</span>
+      <audio id="christmas-audio" preload="metadata" loop>
+        <source src="https://upload.wikimedia.org/wikipedia/commons/8/8e/Silent_Night_-_Singing_Sergeants_-_United_States_Air_Force_Band.mp3" type="audio/mpeg">
+      </audio>
+      <span class="visually-hidden" id="music-status" aria-live="polite">Silent Night is selected. Press play to listen.</span>
     </div>
   </div>
 

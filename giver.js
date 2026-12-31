@@ -107,174 +107,54 @@ const musicToggle = document.querySelector("#music-toggle");
 const musicLabel = document.querySelector("#music-label");
 const musicStatus = document.querySelector("#music-status");
 const musicSong = document.querySelector("#music-song");
-const AudioContextConstructor = window.AudioContext;
+const christmasAudio = document.querySelector("#christmas-audio");
 
-if (!AudioContextConstructor) {
+if (!christmasAudio || typeof christmasAudio.play !== "function") {
   musicToggle.disabled = true;
   musicSong.disabled = true;
   musicStatus.textContent = "Christmas music is not supported in this browser.";
 } else {
-  const songs = {
-    jingleBells: {
-      title: "Jingle Bells",
-      tempo: 112,
-      notes: [
-        [64, 1], [64, 1], [64, 2], [64, 1], [64, 1], [64, 2],
-        [64, 1], [67, 1], [60, 1], [62, 1], [64, 3],
-        [65, 1], [65, 1], [65, 1], [65, 1], [65, 1],
-        [64, 1], [64, 1], [64, 0.5], [64, 0.5], [64, 1],
-        [62, 1], [62, 1], [64, 1], [62, 2], [67, 2],
-      ],
-    },
-    silentNight: {
-      title: "Silent Night",
-      tempo: 88,
-      notes: [
-        [67, 1], [69, 1], [67, 1], [64, 3], [67, 1], [69, 1], [67, 1], [64, 3],
-        [74, 2], [74, 1], [71, 3], [72, 2], [72, 1], [67, 3],
-        [69, 2], [69, 1], [72, 2], [71, 1], [69, 1], [67, 3],
-        [69, 1], [67, 1], [64, 3], [69, 1], [67, 1], [64, 3],
-      ],
-    },
-    deckTheHalls: {
-      title: "Deck the Halls",
-      tempo: 116,
-      notes: [
-        [67, 1], [66, 1], [64, 1], [62, 1], [60, 1], [62, 1], [64, 2], [60, 2],
-        [62, 1], [64, 1], [66, 1], [62, 1], [64, 1], [66, 1], [67, 2], [67, 1],
-        [69, 1], [67, 1], [66, 1], [64, 1], [62, 1], [60, 1], [62, 1], [64, 2], [60, 2],
-        [62, 1], [64, 1], [66, 1], [62, 1], [64, 1], [62, 1], [60, 1], [59, 1], [57, 1], [55, 2],
-      ],
-    },
-    joyToTheWorld: {
-      title: "Joy to the World",
-      tempo: 104,
-      notes: [
-        [67, 1], [65, 1], [64, 1], [62, 1], [60, 2], [60, 1], [59, 1], [57, 1], [55, 1], [53, 1], [52, 1],
-        [50, 1], [48, 2], [48, 1], [50, 1], [55, 1], [57, 1], [57, 1], [59, 1], [59, 1], [60, 2],
-        [67, 1], [65, 1], [64, 1], [62, 1], [60, 2], [60, 1], [59, 1], [57, 1], [55, 1], [53, 1], [52, 1],
-        [50, 1], [48, 2],
-      ],
-    },
-    christmasTree: {
-      title: "O Christmas Tree",
-      tempo: 96,
-      notes: [
-        [67, 1], [72, 1], [72, 1], [72, 1], [74, 1], [76, 2],
-        [76, 1], [76, 1], [76, 1], [76, 1], [76, 1], [76, 1],
-        [74, 1], [76, 1], [77, 1], [74, 1], [76, 1], [77, 1],
-        [79, 2], [79, 1], [79, 1], [81, 1], [79, 1], [77, 1],
-        [76, 1], [74, 1], [72, 2], [72, 1], [72, 1], [74, 1],
-        [67, 2], [67, 1], [74, 1], [67, 1], [69, 1], [67, 1], [65, 1], [64, 1], [62, 1], [60, 2],
-      ],
-    },
-  };
-  let audioContext;
-  let noteIndex = 0;
-  let playbackId = 0;
   let musicPlaying = false;
-  let musicTimer;
-
-  function selectedSong() {
-    return songs[musicSong.value];
-  }
-
-  function playTone(frequency, volume, duration) {
-    const oscillator = audioContext.createOscillator();
-    const gain = audioContext.createGain();
-    const now = audioContext.currentTime;
-
-    oscillator.type = "sine";
-    oscillator.frequency.setValueAtTime(frequency, now);
-    gain.gain.setValueAtTime(0.0001, now);
-    gain.gain.exponentialRampToValueAtTime(volume, now + 0.02);
-    gain.gain.exponentialRampToValueAtTime(0.0001, now + duration);
-    oscillator.connect(gain);
-    gain.connect(audioContext.destination);
-    oscillator.start(now);
-    oscillator.stop(now + duration + 0.02);
-  }
-
-  function playNextNote(runId) {
-    if (!musicPlaying || runId !== playbackId) return;
-
-    const song = selectedSong();
-    const [midiNote, beats] = song.notes[noteIndex];
-    const duration = (60 / song.tempo) * beats;
-    noteIndex = (noteIndex + 1) % song.notes.length;
-
-    if (midiNote > 0) {
-      const frequency = 440 * (2 ** ((midiNote - 69) / 12));
-      playTone(frequency, 0.12, duration * 0.84);
-      playTone(frequency * 2, 0.025, duration * 0.55);
-    }
-    musicTimer = window.setTimeout(() => playNextNote(runId), duration * 1000);
-  }
-
-  function resumeMusic(runId) {
-    audioContext.resume().then(() => {
-      if (musicPlaying && runId === playbackId) playNextNote(runId);
-    }).catch((error) => {
-      if (runId !== playbackId) return;
-      musicPlaying = false;
-      playbackId += 1;
-      musicToggle.setAttribute("aria-pressed", "false");
-      musicLabel.textContent = "Play song";
-      musicStatus.textContent = `${selectedSong().title} could not be played. Check your browser audio settings and try again.`;
-      console.error("Could not resume Christmas music.", error);
-    });
-  }
 
   function startMusic() {
-    if (!audioContext) {
-      try {
-        audioContext = new AudioContextConstructor();
-      } catch (error) {
-        musicStatus.textContent = "Festive music could not be started in this browser.";
-        console.error("Could not create audio for festive music.", error);
-        return;
-      }
-    }
-
-    musicPlaying = true;
-    const runId = ++playbackId;
-    musicToggle.setAttribute("aria-pressed", "true");
-    musicLabel.textContent = "Pause song";
-    musicStatus.textContent = `${selectedSong().title} is playing.`;
-    resumeMusic(runId);
+    christmasAudio.play().then(() => {
+      musicPlaying = true;
+      musicToggle.setAttribute("aria-pressed", "true");
+      musicLabel.textContent = "Pause song";
+      musicStatus.textContent = "Silent Night is playing.";
+    }).catch(() => {
+      musicPlaying = false;
+      musicToggle.setAttribute("aria-pressed", "false");
+      musicLabel.textContent = "Play song";
+      musicStatus.textContent = "Press play to start Silent Night.";
+    });
   }
 
   function pauseMusic() {
     musicPlaying = false;
-    playbackId += 1;
-    window.clearTimeout(musicTimer);
+    christmasAudio.pause();
     musicToggle.setAttribute("aria-pressed", "false");
     musicLabel.textContent = "Play song";
-    musicStatus.textContent = `${selectedSong().title} is paused.`;
-    if (audioContext && audioContext.state === "running") {
-      audioContext.suspend().catch((error) => {
-        musicStatus.textContent = `${selectedSong().title} could not be paused. Check your browser audio settings.`;
-        console.error("Could not pause Christmas music.", error);
-      });
-    }
+    musicStatus.textContent = "Silent Night is paused.";
   }
 
-  musicSong.addEventListener("change", () => {
-    noteIndex = 0;
-    const song = selectedSong();
-    if (musicPlaying) {
-      window.clearTimeout(musicTimer);
-      const runId = ++playbackId;
-      musicStatus.textContent = `${song.title} is playing.`;
-      resumeMusic(runId);
-    } else {
-      musicStatus.textContent = `${song.title} is selected. Press play to listen.`;
-    }
-  });
-
-  musicStatus.textContent = `${selectedSong().title} is selected. Press play to listen.`;
+  christmasAudio.volume = 0.75;
+  musicStatus.textContent = "Silent Night is selected.";
   musicToggle.addEventListener("click", () => {
     if (musicPlaying) pauseMusic();
     else startMusic();
   });
+
+  const startAfterFirstInteraction = (event) => {
+    const outsideMusicControl = event.target !== musicToggle && !musicToggle.contains(event.target);
+    if (outsideMusicControl && !musicPlaying) startMusic();
+    document.removeEventListener("pointerdown", startAfterFirstInteraction);
+    document.removeEventListener("keydown", startAfterFirstInteraction);
+  };
+  document.addEventListener("pointerdown", startAfterFirstInteraction, { once: true });
+  document.addEventListener("keydown", startAfterFirstInteraction, { once: true });
+
+  window.setTimeout(() => {
+    if (!musicPlaying) startMusic();
+  }, 400);
 }
